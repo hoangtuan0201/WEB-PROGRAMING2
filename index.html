@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Labs</title>
+</head>
+<body>
+  <!-- Rectangle Area and Perimeter -->
+  <h3>Rectangle Calculator</h3>
+  <label>Enter height: </label>
+  <input type="number" id="height"><br>
+  <label>Enter width: </label>
+  <input type="number" id="width"><br>
+  <button onclick="calcRectangle()">Calculate Area & Perimeter</button>
+  <p id="rectResult"></p>
+
+  <!-- Average Calculator -->
+  <h3>Average Calculator</h3>
+  <label>Enter numbers (comma separated): </label>
+  <input type="text" id="avgInput">
+  <button onclick="calcAverage()">Calculate Average</button>
+  <p id="avgResult"></p>
+
+  <!-- BMI Calculator -->
+  <h3>BMI Calculator</h3>
+  <label>Weight (kg): </label>
+  <input type="number" id="weight"><br>
+  <label>Height (m): </label>
+  <input type="number" id="heightM"><br>
+  <button onclick="calcBMI()">Calculate BMI</button>
+  <p id="bmiResult"></p>
+
+  <!-- Total Minutes Calculator -->
+  <h3>Total Minutes</h3>
+  <label>Hours: </label>
+  <input type="number" id="hours"><br>
+  <label>Minutes: </label>
+  <input type="number" id="minutes"><br>
+  <button onclick="calcMinutes()">Convert to Minutes</button>
+  <p id="minutesResult"></p>
+
+  <!-- Max Value Finder -->
+  <h3>Find Max Value</h3>
+  <label>Enter numbers (comma separated): </label>
+  <input type="text" id="maxInput">
+  <button onclick="findMax()">Find Maximum</button>
+  <p id="maxResult"></p>
+
+  <script>
+    function calcRectangle() {  
+      let h = parseFloat(document.getElementById("height").value);
+      let w = parseFloat(document.getElementById("width").value);
+      let area = h * w;
+      let perimeter = 2 * (h + w);
+      document.getElementById("rectResult").innerText =
+        `Area = ${area}, Perimeter = ${perimeter}`;
+    }
+
+    function calcAverage() {
+      let nums = document.getElementById("avgInput").value.split(",").map(Number);
+      let sum = 0;
+      for (let i = 0; i < nums.length; i++) {
+        sum += nums[i];
+        }
+      let avg = sum / nums.length;
+      document.getElementById("avgResult").innerText = `Average = ${avg}`;
+    }
+
+    function calcBMI() {
+      let w = parseFloat(document.getElementById("weight").value);
+      let h = parseFloat(document.getElementById("heightM").value);
+      let bmi = w / (h * h);
+      document.getElementById("bmiResult").innerText = `BMI = ${bmi.toFixed(2)}`;
+    }
+
+    function calcMinutes() {
+      let hr = parseInt(document.getElementById("hours").value);
+      let min = parseInt(document.getElementById("minutes").value);
+      let total = hr * 60 + min;
+      document.getElementById("minutesResult").innerText = `Total Minutes = ${total}`;
+    }
+
+    function findMax() {
+      let nums = document.getElementById("maxInput").value.split(",").map(Number);
+      let max = Math.max(...nums);
+      document.getElementById("maxResult").innerText = `Maximum Value = ${max}`;
+    }
+  </script>
+</body>
+</html>
